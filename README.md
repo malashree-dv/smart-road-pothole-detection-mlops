@@ -331,3 +331,51 @@ python scripts/seed_demo_geodata.py
 This updates missing coordinates on existing complaints only. The coordinates are explicitly demo values; replace them with real GPS coordinates for deployment.
 
 Model Monitor may show **Insufficient data** until at least 10 recent detections are available. This is an expected state, not a model failure.
+### YOLOv8 Model for Pothole Detection
+
+This project uses **YOLOv8 (You Only Look Once)**, a deep learning-based object detection model, to detect potholes in road images.
+
+**Model Details:**
+- **Model:** YOLOv8n (YOLOv8 Nano)
+- **Framework:** Ultralytics
+- **Pre-trained Model:** `yolov8n.pt`
+- **Trained Model Output:** `models/best.pt`
+- **Training Dataset:** 200 synthetic road images
+- **Image Size:** 640 × 640
+- **Training Epochs:** 30
+
+**How the Model Works:**
+
+1. Road images are used as input to the YOLOv8 model.
+2. The model processes the images and identifies potholes.
+3. Detected potholes are marked with bounding boxes.
+4. The system displays the detection result and confidence score.
+
+**How to Train the Model:**
+
+Run the following command from the project root directory:
+
+```bash
+python scripts/train.py --epochs 30 --imgsz 640 --batch 8
+```
+
+After training, the best model is saved as:
+
+```text
+models/best.pt
+```
+
+**Note:** The pre-trained `yolov8n.pt` weights can be downloaded automatically by Ultralytics when required. The trained model `best.pt` is generated after training and is not included in Git because model files are ignored by `.gitignore`.
+
+### Training Results
+
+The model achieved the following results on the generated synthetic dataset:
+
+| Metric | Result |
+|---|---:|
+| Precision | 99.80% |
+| Recall | 100% |
+| mAP@50 | 99.50% |
+| mAP@50-95 | 99.14% |
+
+*Note: These results are from a synthetic dataset and do not necessarily represent performance on real-world road images.*

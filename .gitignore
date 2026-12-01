@@ -33,3 +33,5 @@ scripts/*.pt
 models/*.pt
 .env
 !mlflow_tracking/.gitkeep
+
+/yolov8n.pt
